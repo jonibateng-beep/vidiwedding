@@ -14,6 +14,10 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          curl -sf "${SUPABASE_URL%/}/rest/v1/wishes?select=id&limit=1" \
-            -H "apikey: ${SUPABASE_KEY}" \
+          URL="$(printf '%s' "$SUPABASE_URL" | tr -d '[:space:]\"'\''')"
+          URL="${URL%/}"
+          KEY="$(printf '%s' "$SUPABASE_KEY" | tr -d '[:space:]\"'\''')"
+          curl -sfS "${URL}/rest/v1/wishes?select=id&limit=1" \
+            -H "apikey: ${KEY}" \
             > /dev/null
+          echo "Supabase ping OK"
